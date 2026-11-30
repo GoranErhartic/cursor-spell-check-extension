@@ -1,0 +1,82 @@
+{
+  "name": "lazydevspellcheck",
+  "displayName": "LazyDevSpellCheck",
+  "description": "Turns on the macOS spell checker (red underlines) in Cursor's chat input by patching Cursor's app files.",
+  "version": "0.1.1",
+  "publisher": "LazyDevAI",
+  "license": "MIT",
+  "packageManager": "pnpm@12.4.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GoranErhartic/cursor-spell-check-extension.git"
+  },
+  "homepage": "https://lazydev.ai",
+  "bugs": {
+    "url": "https://github.com/GoranErhartic/cursor-spell-check-extension/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:lazydev.spellcheckApply",
+    "onCommand:lazydev.spellcheckRestore",
+    "onCommand:lazydev.spellcheckStatus"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lazydev.spellcheckApply",
+        "title": "Apply Chat Spell Check Patch",
+        "category": "LazyDevSpellCheck"
+      },
+      {
+        "command": "lazydev.spellcheckRestore",
+        "title": "Restore Original Cursor Files",
+        "category": "LazyDevSpellCheck"
+      },
+      {
+        "command": "lazydev.spellcheckStatus",
+        "title": "Show Patch Status",
+        "category": "LazyDevSpellCheck"
+      }
+    ],
+    "configuration": {
+      "title": "LazyDevSpellCheck",
+      "properties": {
+        "lazydev.spellcheck.autoApply": {
+          "type": "boolean",
+          "default": true,
+          "description": "On startup, offer to apply the spell check patch when Cursor's files are unpatched (for example after an update). Always asks before writing."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.mjs",
+    "build": "pnpm run compile",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "package": "npx --yes @vscode/vsce@3.9.2 package --no-dependencies",
+    "vscode:prepublish": "pnpm run compile"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.5",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.0.5"
+  }
+}
