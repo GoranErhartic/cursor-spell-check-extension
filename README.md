@@ -74,7 +74,7 @@ Checks: `pnpm audit`, `pnpm typecheck`, `pnpm lint`, `pnpm test`.
 
 ```bash
 pnpm package
-cursor --install-extension lazydevspellcheck-0.1.1.vsix
+cursor --install-extension lazydevspellcheck-0.1.2.vsix
 ```
 
 Bump `version` in `package.json` before each package. This extension is for personal use and is not published to Open VSX.

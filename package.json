@@ -2,8 +2,9 @@
   "name": "lazydevspellcheck",
   "displayName": "LazyDevSpellCheck",
   "description": "Turns on the macOS spell checker (red underlines) in Cursor's chat input by patching Cursor's app files.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "LazyDevAI",
+  "icon": "image/icon.png",
   "license": "MIT",
   "packageManager": "pnpm@12.4.1",
   "repository": {
